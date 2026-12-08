@@ -59,13 +59,11 @@ class TestChatEndpoint:
             json={"message": "Pergunta teste", "threadId": "00000000-0000-0000-0000-000000000000"},
             timeout=15,
         )
-        if resp.status_code == 200:
-            events = parse_sse_events(resp.text)
-            assert any("error" in event for event in events)
-            assert not any(event.get("event") == "messages/partial" for event in events)
-        else:
-            assert resp.status_code in (404, 500)
-            assert "error" in resp.json()
+        assert resp.status_code == 200
+        assert "text/event-stream" in resp.headers.get("Content-Type", "")
+        events = parse_sse_events(resp.text)
+        assert any(event.get("error") == "Streaming error occurred" for event in events)
+        assert not any(event.get("event") == "messages/partial" for event in events)
 
     def test_ct012_single_char_message_streams_sse(self, frontend_url: str, langgraph_url: str):
         thread_id = create_thread(langgraph_url)

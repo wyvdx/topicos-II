@@ -19,7 +19,7 @@
                     "test:fixtures":  "node tests/support/generate-fixtures.mjs",
                     "test:unit":  "node tests/support/run-unit-tests.mjs",
                     "test:ui":  "npx playwright test",
-                    "test:api":  "python -m pytest",
+                    "test:api":  "node tests/support/run-api-tests.mjs",
                     "test:mutation":  "node tests/support/run-mutation-tests.mjs"
                 },
     "devDependencies":  {

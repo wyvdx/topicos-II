@@ -10,7 +10,7 @@ Sistema testado: ai-pdf-chatbot-langchain
 | Suíte / Métrica | Ferramenta | Resultado | Onde conferir |
 | --- | --- | --- | --- |
 | Testes de UI | Playwright (Chromium) | 18 de 18 passaram em 4 fluxos (16 normais e 2 com test.fail para os bugs abertos) | reports/ui/html/index.html |
-| Testes de API | pytest + requests | 24 passaram, 2 xfail, 0 falhas em 8 endpoints | reports/api/report.html |
+| Testes de API | pytest + requests | 24 passaram, 2 xfail, 0 falhas (19 testes em /api/ingest e /api/chat + 7 de contrato LangGraph) | reports/api/report.html |
 | Testes de unidade | Jest | 39 de 39 passaram em 12 módulos (29 no backend e 10 no frontend) | backend/__tests__/unit/ e frontend/__tests__/unit/ |
 | Cobertura (backend) | Jest / Istanbul | 100% linhas, 100% statements, 100% funções e 96,29% branches | reports/coverage/backend/index.html |
 | Cobertura (frontend) | Jest / Istanbul | 95,74% linhas, 96,07% statements, 89,47% funções e 100% branches | reports/coverage/frontend/index.html |

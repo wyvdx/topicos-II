@@ -65,7 +65,7 @@ __pycache__/
 .venv/
 
 # Large generated PDF fixtures (generated on-the-fly by test suites)
-test_fixtures/size_*.pdf
+test_fixtures/
 
 # Test runner scratch
 .stryker-tmp/

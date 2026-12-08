@@ -31,7 +31,11 @@ test.describe('Fluxo UI 1 - Upload e Ingestao de Documentos PDF', () => {
       fullPage: true,
     });
 
-    const previewCard = page.locator('div.bg-white', { hasText: 'cafe.pdf' });
+    const previewCard = page
+      .locator('div')
+      .filter({ has: page.getByText('cafe.pdf', { exact: true }) })
+      .filter({ has: page.getByRole('button') })
+      .last();
     await previewCard.getByRole('button').click();
     await expect(toast.getByText('cafe.pdf has been removed')).toBeVisible();
     await expect(page.getByText('cafe.pdf', { exact: true })).toHaveCount(0);

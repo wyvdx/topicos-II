@@ -27,6 +27,8 @@ Relação entre os testes automatizados deste repositório, os casos de teste pl
 
 ## 2. Testes de API (pytest + requests - `tests/api/`)
 
+Os arquivos `test_ingest_api.py` e `test_chat_api.py` validam diretamente as duas rotas do aplicativo Next.js (`/api/ingest` e `/api/chat`, cobrindo diferentes operações de upload, validação e streaming). O arquivo `test_langgraph_api.py` verifica o contrato HTTP das rotas do LangGraph contra o servidor stub local (ou contra um servidor LangGraph real usando `EXTERNAL_SERVERS=true`).
+
 | Teste automatizado | Endpoint | Caso manual | Requisitos | O que verifica |
 | --- | --- | --- | --- | --- |
 | `test_ingest_api.py::test_ct001_upload_valid_pdf` | `POST /api/ingest` | CT-001 | RF-01, RF-06, RF-08 | Retorna 200 e grava o documento |
