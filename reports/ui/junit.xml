@@ -1,0 +1,64 @@
+<testsuites id="" name="" tests="18" failures="0" skipped="0" errors="0" time="53.769580999999995">
+<testsuite name="flow-chat-controls.spec.ts" timestamp="2026-12-08T02:19:01.057Z" hostname="chromium" tests="3" failures="0" skipped="0" time="4.501" errors="0">
+<testcase name="Fluxo UI 2 - Controles de Chat, Validacao de Entrada e Prompts › CT-011: Botao de envio permanece desabilitado com campo vazio ou apenas espacos" classname="flow-chat-controls.spec.ts" time="1.722">
+</testcase>
+<testcase name="Fluxo UI 2 - Controles de Chat, Validacao de Entrada e Prompts › CT-012: Mensagem de 1 caractere habilita envio e recebe resposta por streaming" classname="flow-chat-controls.spec.ts" time="1.914">
+</testcase>
+<testcase name="Fluxo UI 2 - Controles de Chat, Validacao de Entrada e Prompts › CT-UI-001: Selecionar prompt de exemplo preenche o campo e habilita envio" classname="flow-chat-controls.spec.ts" time="0.865">
+</testcase>
+</testsuite>
+<testsuite name="flow-chat-rag.spec.ts" timestamp="2026-12-08T02:19:01.057Z" hostname="chromium" tests="3" failures="0" skipped="0" time="17.295" errors="0">
+<testcase name="Fluxo UI 3 - Conversacao e Roteamento Dinamico (Direto vs RAG) › CT-004: Consulta geral com documentos na base retorna resposta direta sem fontes" classname="flow-chat-rag.spec.ts" time="9.048">
+</testcase>
+<testcase name="Fluxo UI 3 - Conversacao e Roteamento Dinamico (Direto vs RAG) › CT-018: Consulta contextual apos upload ativa RAG, exibe streaming e fontes expansiveis" classname="flow-chat-rag.spec.ts" time="7.195">
+</testcase>
+<testcase name="Fluxo UI 3 - Conversacao e Roteamento Dinamico (Direto vs RAG) › CT-019: Consulta em base vazia ativa roteamento direto sem fontes inexistentes" classname="flow-chat-rag.spec.ts" time="1.052">
+</testcase>
+</testsuite>
+<testsuite name="flow-error-resilience.spec.ts" timestamp="2026-12-08T02:19:01.057Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.18" errors="0">
+<testcase name="Fluxo UI 4 - Tratamento de Erros na Interface › CT-UI-002: Falha HTTP 500 na API /api/chat exibe toast de erro e mensagem controlada" classname="flow-error-resilience.spec.ts" time="1.18">
+</testcase>
+</testsuite>
+<testsuite name="flow-upload.spec.ts" timestamp="2026-12-08T02:19:01.057Z" hostname="chromium" tests="11" failures="0" skipped="0" time="21.155" errors="0">
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-001: Upload de PDF valido exibe previa, toast de sucesso, persiste e permite remocao" classname="flow-upload.spec.ts" time="1.232">
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-002: Rejeicao local de arquivo nao-PDF (.txt) sem disparar requisicao ao servidor" classname="flow-upload.spec.ts" time="0.899">
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-003: Rejeicao de PDF corrompido pela interface sem persistencia" classname="flow-upload.spec.ts" time="0.953">
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-005: Lote com 4 PDFs validos (abaixo do limite) persiste e lista os 4 arquivos" classname="flow-upload.spec.ts" time="0.947">
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-006: Lote com 5 PDFs validos (no limite maximo) persiste todos os 5 arquivos" classname="flow-upload.spec.ts" time="1.054">
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-007: Lote com 6 PDFs (acima do limite) e rejeitado com mensagem de erro" classname="flow-upload.spec.ts" time="0.906">
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-008: PDF de 9,9 MB (abaixo do limite) e aceito com sucesso" classname="flow-upload.spec.ts" time="1.688">
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-009 [BUG-001 aberto]: PDF de exatamente 10 MB deveria ser bloqueado pela regra &lt; 10MB" classname="flow-upload.spec.ts" time="5.833">
+<properties>
+<property name="fail" value="BUG-001 aberto: backend aceita 10 MB exatos por usar &gt; em vez de &gt;=">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\flow-upload-Fluxo-UI-1---U-9072c-r-bloqueado-pela-regra-10MB-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-010: PDF de 10,1 MB (acima do limite) e rejeitado com aviso de tamanho" classname="flow-upload.spec.ts" time="1.032">
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-014 [BUG-002 aberto]: Lote misto deveria alertar sucesso parcial e omitir arquivo corrompido" classname="flow-upload.spec.ts" time="5.741">
+<properties>
+<property name="fail" value="BUG-002 aberto: interface exibe sucesso para todos os 5 arquivos">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\flow-upload-Fluxo-UI-1---U-bd021-e-omitir-arquivo-corrompido-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Fluxo UI 1 - Upload e Ingestao de Documentos PDF › CT-015: Lote inteiramente corrompido e rejeitado sem persistencia" classname="flow-upload.spec.ts" time="0.87">
+</testcase>
+</testsuite>
+</testsuites>

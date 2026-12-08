@@ -1,0 +1,79 @@
+name: CI - Testes Automatizados
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Testes de Unidade e Cobertura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependencias Node.js
+        run: npm install --legacy-peer-deps
+      - name: Executar testes de unidade com cobertura (>= 70%)
+        run: npm run test:unit
+      - name: Publicar relatorios de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-reports
+          path: |
+            reports/coverage
+
+  api-tests:
+    name: Testes Funcionais de API (pytest + requests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias Node.js
+        run: npm install --legacy-peer-deps
+      - name: Instalar dependencias Python de teste
+        run: python -m pip install -r requirements-test.txt
+      - name: Executar suite de API (pytest + requests)
+        run: python -m pytest
+      - name: Publicar relatorios da suite de API
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-reports
+          path: |
+            reports/api
+
+  ui-tests:
+    name: Testes Funcionais de Interface (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependencias Node.js
+        run: npm install --legacy-peer-deps
+      - name: Instalar Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Executar suite E2E de UI (Playwright)
+        run: npx playwright test
+      - name: Publicar relatorios da suite de UI
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-reports
+          path: |
+            reports/ui
